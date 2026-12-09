@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gói học liệu số Bài 6, 7, 12, 15 – SKKN Toán 11</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">SKKN TOÁN 11 · THPT GIA ĐỊNH<small>Pha 1 · Gói học liệu số tự học trước giờ</small></div>
+      <nav class="nav">
+        <a href="index.html">Tổng quan</a>
+        <a href="hoc-lieu.html" class="active">Gói học liệu</a>
+        <a href="padlet.html">Bảng Padlet</a>
+        <a href="kiem-tra-nhanh.html">Kiểm tra nhanh</a>
+        <a href="san-pham-hs.html">Sản phẩm HS</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <h2>Gói học liệu số tự học trước giờ (Bài 6, 7, 12, 15)</h2>
+      <p style="margin:0 0 12px;color:#475569;font-size:14px">Chọn bài học để xem phiếu tóm tắt 1 trang, các lỗi hay gặp, bài tự kiểm tra 5 câu (có chấm tự động) và hỏi đáp NotebookLM bám sát SGK Toán 11 (Kết nối tri thức với cuộc sống).</p>
+      <div class="tabs" id="lessonTabs"></div>
+    </div>
+
+    <div id="lessonBody"></div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Minh hoạ giao diện giao nhiệm vụ (Lớp 11TH1 · Bài 7)</h3>
+        <img src="assets/hinh2_hoc_lieu.png" alt="Trang học liệu Bài 7" class="resp">
+      </div>
+      <div class="card">
+        <h3>Sổ tay hỏi đáp AI giới hạn nguồn (NotebookLM)</h3>
+        <img src="assets/hinh3_notebooklm.png" alt="Sổ tay hỏi đáp Bài 7" class="resp">
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">Mục 1 Phụ lục 9 · Kho học liệu số Toán 11 – Trường THPT Gia Định.</footer>
+
+  <script>
+  const LESSONS = {
+    b6: {
+      title: "Bài 6. Cấp số cộng",
+      meta: "Tuần 6 (PPCT 105 tiết) · Tuần 7 (PPCT 70 tiết) · Thời gian tự học: 35 phút",
+      summary: [
+        "Định nghĩa: (uₙ) là cấp số cộng nếu uₙ₊₁ = uₙ + d với mọi n ≥ 1 (d là công sai).",
+        "Số hạng tổng quát: uₙ = u₁ + (n − 1)d (với n ≥ 2).",
+        "Tính chất ba số hạng liên tiếp: uₖ = (uₖ₋₁ + uₖ₊₁) / 2.",
+        "Tổng n số hạng đầu: Sₙ = n(u₁ + uₙ)/2 = n[2u₁ + (n − 1)d]/2."
+      ],
+      errors: [
+        "Nhầm công sai d = u₁ − u₂ thay vì u₂ − u₁.",
+        "Viết sai số mũ/hệ số thành uₙ = u₁ + nd.",
+        "Quên nhân 2 trước u₁ trong công thức Sₙ = n[2u₁ + (n − 1)d]/2.",
+        "Sai dấu khi d âm."
+      ],
+      nbQ: "Vì sao trong công thức uₙ = u₁ + (n − 1)d lại nhân (n − 1) chứ không phải n?",
+      nbA: "Từ u₁ đến uₙ ta cộng thêm công sai d đúng (n − 1) lần. Thử n = 1: u₁ + (1 − 1)d = u₁.",
+      quiz: [
+        { q: "Dãy nào sau đây là cấp số cộng?", opts: ["1, 2, 4, 8", "2, 5, 8, 11", "1, 4, 9, 16", "1, −2, 4, −8"], ans: 1, exp: "Hiệu hai số hạng liên tiếp không đổi bằng d = 3." },
+        { q: "Cấp số cộng có u₁ = 3, d = −2. Số hạng u₅ bằng:", opts: ["−7", "−5", "11", "−3"], ans: 1, exp: "u₅ = 3 + 4·(−2) = −5." },
+        { q: "Công sai của cấp số cộng 7, 4, 1, −2, … là:", opts: ["3", "−3", "4/7", "−2"], ans: 1, exp: "d = 4 − 7 = −3." },
+        { q: "Cho u₁ = 1, d = 2. Tổng 5 số hạng đầu S₅ bằng:", opts: ["15", "20", "25", "30"], ans: 2, exp: "S₅ = 5·[2·1 + 4·2]/2 = 25." },
+        { q: "Biết u₂ = 5 và u₄ = 11. Công sai d của cấp số cộng bằng:", opts: ["6", "3", "2", "−3"], ans: 1, exp: "2d = u₄ − u₂ = 6 ⇒ d = 3." }
+      ]
+    },
+    b7: {
+      title: "Bài 7. Cấp số nhân",
+      meta: "Tuần 7 (PPCT 105 tiết) · Tuần 8 (PPCT 70 tiết) · Thời gian tự học: 35 phút",
+      summary: [
+        "Định nghĩa: (uₙ) là cấp số nhân nếu uₙ₊₁ = uₙ · q với mọi n ≥ 1 (q là công bội).",
+        "Số hạng tổng quát: uₙ = u₁ · qⁿ⁻¹ (với n ≥ 2).",
+        "Tính chất ba số hạng liên tiếp: uₖ² = uₖ₋₁ · uₖ₊₁ (với k ≥ 2).",
+        "Tổng n số hạng đầu: khi q ≠ 1 thì Sₙ = u₁(1 − qⁿ)/(1 − q); khi q = 1 thì Sₙ = n·u₁."
+      ],
+      errors: [
+        "K1: Tìm công bội bằng hiệu hai số hạng liên tiếp (nhầm với công sai).",
+        "K2: Viết uₙ = u₁ · qⁿ (sai số mũ).",
+        "K3: Dùng sai công thức tổng hoặc quên xét riêng trường hợp q = 1.",
+        "K4: Sai dấu khi công bội q âm."
+      ],
+      nbQ: "HS07 hỏi: Vì sao số hạng tổng quát có số mũ n − 1 mà không phải n?",
+      nbA: "Từ u₁ đến uₙ ta nhân công bội q đúng (n − 1) lần nên uₙ = u₁·qⁿ⁻¹. Thử với n = 1 cho u₁·q⁰ = u₁ (đúng).",
+      quiz: [
+        { q: "Dãy số nào sau đây là cấp số nhân?", opts: ["1, 3, 5, 7", "2, 6, 18, 54", "1, 4, 9, 16", "3, 6, 10, 15"], ans: 1, exp: "Thương hai số liên tiếp luôn bằng q = 3." },
+        { q: "Công bội của cấp số nhân 2, 6, 18, … là:", opts: ["4", "1/3", "3", "12"], ans: 2, exp: "q = 6 / 2 = 3 (lỗi K1 cho 6 − 2 = 4)." },
+        { q: "Cấp số nhân có u₁ = 3, q = 2. Số hạng u₅ bằng:", opts: ["96", "11", "24", "48"], ans: 3, exp: "u₅ = 3 · 2⁴ = 48 (phương án A = 96 là lỗi K2: dùng 2⁵)." },
+        { q: "Cấp số nhân có u₁ = 1, q = −2. Số hạng u₄ bằng:", opts: ["−8", "8", "16", "−16"], ans: 0, exp: "u₄ = 1 · (−2)³ = −8." },
+        { q: "Cấp số nhân có u₁ = 1, q = 2. Tổng 5 số hạng đầu S₅ bằng:", opts: ["15", "31", "63", "16"], ans: 1, exp: "S₅ = 1·(1 − 2⁵)/(1 − 2) = 31." }
+      ]
+    },
+    b12: {
+      title: "Bài 12. Đường thẳng và mặt phẳng song song",
+      meta: "Tuần 7–10 (cả hai PPCT 105 tiết và 70 tiết) · Thời gian tự học: 35 phút",
+      summary: [
+        "Ba vị trí tương đối giữa d và (P): d ⊂ (P); d cắt (P) tại 1 điểm; d ∥ (P) (không có điểm chung).",
+        "Điều kiện song song: Nếu d ⊄ (P), d ∥ a và a ⊂ (P) thì d ∥ (P).",
+        "Tính chất giao tuyến: Nếu d ∥ (P), mặt phẳng (Q) chứa d và cắt (P) theo giao tuyến a thì a ∥ d.",
+        "Hệ quả: Hai mặt phẳng cắt nhau cùng song song với d thì giao tuyến song song với d."
+      ],
+      errors: [
+        "Quên kiểm tra điều kiện d ⊄ (P) khi suy ra d ∥ (P).",
+        "Ngộ nhận d ∥ (P) thì d song song với mọi đường thẳng trong (P) (thực ra có thể chéo nhau).",
+        "Vẽ cạnh khuất trong không gian bằng nét liền thay vì nét đứt.",
+        "Nhầm mặt phẳng chứa hai đường thẳng chéo nhau."
+      ],
+      nbQ: "Vì sao d ∥ (P) không suy ra d song song với mọi đường thẳng nằm trong (P)?",
+      nbA: "Trong hình hộp ABCD.A'B'C'D', A'B' ∥ (ABCD) nhưng A'B' và AD không cùng nằm trong một mặt phẳng nên chúng chéo nhau.",
+      quiz: [
+        { q: "Khẳng định nào ĐÚNG về điều kiện để đường thẳng d song song với (P)?", opts: ["d ∥ a và a ⊂ (P)", "d ⊄ (P), d ∥ a và a ⊂ (P)", "d và (P) có một điểm chung", "d cắt một đường thẳng trong (P)"], ans: 1, exp: "Bắt buộc phải có điều kiện d không nằm trong (P)." },
+        { q: "Nếu d ∥ (P) và a ⊂ (P) thì vị trí tương đối giữa d và a là:", opts: ["Luôn song song", "Luôn chéo nhau", "Song song hoặc chéo nhau", "Cắt nhau"], ans: 2, exp: "d và a không có điểm chung nên hoặc song song hoặc chéo nhau." },
+        { q: "Cho d ∥ (P), mặt phẳng (Q) chứa d và (Q) ∩ (P) = a. Kết luận đúng là:", opts: ["a cắt d", "a ∥ d", "a chéo d", "a trùng d"], ans: 1, exp: "Theo tính chất giao tuyến, a ∥ d." },
+        { q: "Hai mặt phẳng cắt nhau theo giao tuyến c, cùng song song với d thì:", opts: ["c ∥ d hoặc c trùng d", "c ∥ d", "c cắt d", "c chéo d"], ans: 1, exp: "Theo hệ quả, giao tuyến c song song với d." },
+        { q: "Trong không gian, cho hai đường thẳng a, b chéo nhau. Có bao nhiêu mặt phẳng chứa a và song song với b?", opts: ["0", "1", "2", "Vô số"], ans: 1, exp: "Có duy nhất một mặt phẳng chứa a và song song với b." }
+      ]
+    },
+    b15: {
+      title: "Bài 15. Giới hạn của dãy số",
+      meta: "Tuần 10 (PPCT 105 tiết) · Tuần 9 (PPCT 70 tiết) · Thời gian tự học: 35 phút",
+      summary: [
+        "Giới hạn cơ bản: lim (1/nᵏ) = 0 (k ∈ ℕ*); lim qⁿ = 0 khi |q| < 1; lim c = c.",
+        "Quy tắc tính giới hạn: tổng, hiệu, tích, thương (khi mẫu có giới hạn khác 0).",
+        "Dạng phân thức đa thức: chia cả tử và mẫu cho luỹ thừa bậc cao nhất của n.",
+        "Tổng cấp số nhân lùi vô hạn (|q| < 1): S = u₁ / (1 − q)."
+      ],
+      errors: [
+        "Nhầm lim qⁿ = 0 cả khi q = 1 hoặc |q| > 1.",
+        "Quên xét bậc tử và bậc mẫu khi chia cho nᵏ.",
+        "Áp dụng công thức cấp số nhân lùi vô hạn khi |q| ≥ 1.",
+        "Nhầm giới hạn +∞ và −∞ khi nhân với hằng số âm."
+      ],
+      nbQ: "Khi tính lim (2n² + 1)/(n² + 3n) ta chia cả tử và mẫu cho biểu thức nào?",
+      nbA: "Chia cả tử và mẫu cho n² (luỹ thừa bậc cao nhất của n), thu được (2 + 1/n²)/(1 + 3/n) → 2/1 = 2.",
+      quiz: [
+        { q: "Giá trị của lim (3n − 1)/(n + 2) bằng:", opts: ["−1/2", "3", "1", "0"], ans: 1, exp: "Chia tử và mẫu cho n được (3 − 1/n)/(1 + 2/n) → 3." },
+        { q: "Dãy số nào sau đây có giới hạn bằng 0?", opts: ["(3/2)ⁿ", "(−4/3)ⁿ", "(−2/3)ⁿ", "(1)ⁿ"], ans: 2, exp: "Vì |−2/3| = 2/3 < 1 nên lim (−2/3)ⁿ = 0." },
+        { q: "Tổng của cấp số nhân lùi vô hạn có u₁ = 4, q = 1/2 là:", opts: ["2", "6", "8", "4"], ans: 2, exp: "S = 4 / (1 − 1/2) = 8." },
+        { q: "Giá trị của lim (2n + 5)/(n² + 1) bằng:", opts: ["2", "5", "0", "+∞"], ans: 2, exp: "Bậc tử nhỏ hơn bậc mẫu nên giới hạn bằng 0." },
+        { q: "Cho lim uₙ = 3 và lim vₙ = −2. Khi đó lim (2uₙ − vₙ) bằng:", opts: ["4", "8", "−6", "1"], ans: 1, exp: "2·3 − (−2) = 8." }
+      ]
+    }
+  };
+
+  let activeKey = "b7";
+  function renderTabs() {
+    const el = document.getElementById("lessonTabs");
+    el.innerHTML = Object.entries(LESSONS).map(([k, v]) =>
+      `<button class="tab-btn ${k===activeKey?'active':''}" onclick="selectLesson('${k}')">${v.title}</button>`
+    ).join("");
+  }
+  function selectLesson(k) {
+    activeKey = k;
+    renderTabs();
+    renderLesson();
+  }
+  function renderLesson() {
+    const L = LESSONS[activeKey];
+    const body = document.getElementById("lessonBody");
+    body.innerHTML = `
+      <div class="card">
+        <span class="badge b-blue">Học liệu chuẩn hoá theo SGK KNTT</span>
+        <h2 style="margin-top:8px">${L.title}</h2>
+        <p style="margin:0 0 12px;color:#64748b;font-size:13.5px">${L.meta}</p>
+        <div class="grid-2">
+          <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:14px">
+            <h3 style="margin-top:0;color:#1e3a8a">1. Phiếu tóm tắt kiến thức</h3>
+            <ul style="margin:0;padding-left:18px;font-size:14px">
+              ${L.summary.map(s=>`<li style="margin-bottom:6px">${s}</li>`).join("")}
+            </ul>
+          </div>
+          <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:14px">
+            <h3 style="margin-top:0;color:#b45309">2. Bốn lỗi học sinh hay gặp</h3>
+            <ul style="margin:0;padding-left:18px;font-size:14px">
+              ${L.errors.map(e=>`<li style="margin-bottom:6px">${e}</li>`).join("")}
+            </ul>
+          </div>
+        </div>
+        <div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px;padding:14px;margin-top:14px">
+          <strong style="color:#065f46">3. Sổ tay hỏi đáp NotebookLM (chỉ bám nguồn bài học):</strong>
+          <div style="margin-top:6px;font-size:14px"><em>Hỏi:</em> ${L.nbQ}</div>
+          <div style="margin-top:4px;font-size:14px"><em>Trả lời:</em> ${L.nbA}</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>4. Bài tự kiểm tra 5 câu trước giờ học (tự chấm)</h2>
+        ${L.quiz.map((item, idx) => `
+          <div class="quiz-item" id="qbox-${idx}">
+            <p>Câu ${idx+1}. ${item.q}</p>
+            ${item.opts.map((o, oi) => `
+              <label class="quiz-opt">
+                <input type="radio" name="q_${idx}" value="${oi}"> ${String.fromCharCode(65+oi)}. ${o}
+              </label>
+            `).join("")}
+            <div id="qfb-${idx}" style="margin-top:6px;font-size:13px;display:none"></div>
+          </div>
+        `).join("")}
+        <button class="btn-primary" onclick="gradeQuiz()">Nộp bài tự kiểm tra</button>
+        <span id="quizScore" style="margin-left:14px;font-weight:700;font-size:15px"></span>
+      </div>
+    `;
+  }
+  function gradeQuiz() {
+    const L = LESSONS[activeKey];
+    let score = 0;
+    L.quiz.forEach((item, idx) => {
+      const sel = document.querySelector(`input[name="q_${idx}"]:checked`);
+      const fb = document.getElementById(`qfb-${idx}`);
+      fb.style.display = "block";
+      if (!sel) {
+        fb.innerHTML = `<span style="color:#b45309">Chưa chọn đáp án. Đáp án đúng: ${String.fromCharCode(65+item.ans)}. (${item.exp})</span>`;
+      } else if (parseInt(sel.value, 10) === item.ans) {
+        score++;
+        fb.innerHTML = `<span style="color:#047857;font-weight:700">✓ Đúng. ${item.exp}</span>`;
+      } else {
+        fb.innerHTML = `<span style="color:#b91c1c;font-weight:700">✗ Chưa đúng. Đáp án đúng là ${String.fromCharCode(65+item.ans)}. ${item.exp}</span>`;
+      }
+    });
+    document.getElementById("quizScore").textContent = `Kết quả: ${score} / ${L.quiz.length} điểm`;
+  }
+  renderTabs();
+  renderLesson();
+  </script>
+</body>
+</html>

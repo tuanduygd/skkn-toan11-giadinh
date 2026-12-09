@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Báo cáo kiểm tra nhanh (ẩn danh) – SKKN Toán 11</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">SKKN TOÁN 11 · THPT GIA ĐỊNH<small>Pha 3 · Báo cáo kiểm tra nhanh (đã thay tên bằng mã số)</small></div>
+      <nav class="nav">
+        <a href="index.html">Tổng quan</a>
+        <a href="hoc-lieu.html">Gói học liệu</a>
+        <a href="padlet.html">Bảng Padlet</a>
+        <a href="kiem-tra-nhanh.html" class="active">Kiểm tra nhanh</a>
+        <a href="san-pham-hs.html">Sản phẩm HS</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <h2>Báo cáo kiểm tra nhanh Quizizz / Wayground – Bài 7. Cấp số nhân (Lớp 11TN5)</h2>
+      <p style="margin:0;color:#475569;font-size:14px">Giáo viên: Thầy Trần Trọng Trị · Ngày dạy: 20/10/2026 · Quy tắc ngưỡng phân nhóm: A (&lt; 50%), B (50% đến dưới 80%), C (≥ 80%).</p>
+    </div>
+
+    <div class="grid-4" style="margin-bottom:16px">
+      <div class="kpi"><div class="lbl">Sĩ số tham gia</div><div class="val" style="color:#1d4ed8">51 / 51</div><div class="sub">100% học sinh hoàn thành</div></div>
+      <div class="kpi"><div class="lbl">Điểm trung bình</div><div class="val" style="color:#059669">67,5%</div><div class="sub">241 / 357 lượt trả lời đúng</div></div>
+      <div class="kpi"><div class="lbl">Câu chữa chung (&lt; 60%)</div><div class="val" style="color:#dc2626">Câu 3 · Câu 6</div><div class="sub">54,9% (K2) và 51,0%</div></div>
+      <div class="kpi"><div class="lbl">Phân nhóm (A / B / C)</div><div class="val" style="color:#6d28d9">8 / 23 / 20</div><div class="sub">15,7% · 45,1% · 39,2%</div></div>
+    </div>
+
+    <div class="card">
+      <h2>Tỉ lệ trả lời đúng từng câu và phân tích phương án nhiễu (n = 51 HS)</h2>
+      <div id="qBars"></div>
+      <div class="table-wrap" style="margin-top:14px">
+        <table>
+          <thead><tr><th>Câu</th><th>Nội dung kiến thức</th><th style="text-align:center">Số HS đúng</th><th style="text-align:center">Tỉ lệ</th><th>Lỗi phương án nhiễu nhắm tới</th></tr></thead>
+          <tbody id="qTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px">
+        <h2 style="margin:0">Bảng điểm chi tiết theo mã học sinh (ẩn danh HS01–HS51)</h2>
+        <div class="tabs" style="margin:0" id="grpTabs"></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th style="text-align:center">STT</th><th style="text-align:center">Mã HS</th><th style="text-align:center">Số câu đúng</th><th style="text-align:center">Tỉ lệ</th><th style="text-align:center">Nhóm phân hoá</th><th>Ghi chú hỗ trợ</th></tr></thead>
+          <tbody id="stuBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">Mục 3 Phụ lục 9 · Báo cáo kiểm tra nhanh đã ẩn danh toàn bộ họ tên học sinh.</footer>
+
+  <script>
+  const QUESTIONS = [
+    { q: "Câu 1", desc: "Nhận biết dãy cấp số nhân", ok: 44, pct: 86.3, err: "A: K1 (nhầm với cấp số cộng)" },
+    { q: "Câu 2", desc: "Tìm công bội dãy 2, 6, 18, …", ok: 39, pct: 76.5, err: "A: K1 (lấy hiệu); B: lấy số trước chia số sau" },
+    { q: "Câu 3", desc: "Tính u₅ khi u₁ = 3, q = 2", ok: 28, pct: 54.9, err: "A, C: K2 (sai số mũ); B: K1 — Chữa chung đầu giờ" },
+    { q: "Câu 4", desc: "Tính u₄ khi u₁ = 1, q = −2", ok: 35, pct: 68.6, err: "B, D: K4 (sai dấu khi q âm); C: K2" },
+    { q: "Câu 5", desc: "Tính S₅ khi u₁ = 1, q = 2", ok: 36, pct: 70.6, err: "A, C: K3 (sai số mũ trong công thức tổng)" },
+    { q: "Câu 6", desc: "Tìm u₁ biết u₃ = 12, u₅ = 48, q > 0", ok: 26, pct: 51.0, err: "D: quên lấy căn; B: ghi nhầm q — Chữa chung đầu giờ" },
+    { q: "Câu 7", desc: "Bài toán lãi kép 100 triệu, 6%/năm", ok: 33, pct: 64.7, err: "A: K1 (cộng như CSC); B: K2 (số mũ 4)" }
+  ];
+
+  document.getElementById("qBars").innerHTML = QUESTIONS.map(r => {
+    const col = r.pct < 60 ? "#ef4444" : "#2563eb";
+    return `<div class="bar-row">
+      <div class="bar-lbl">${r.q}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${r.pct}%;background:${col}">${r.pct.toFixed(1).replace(".",",")}% (${r.ok}/51)</div></div>
+    </div>`;
+  }).join("");
+
+  document.getElementById("qTable").innerHTML = QUESTIONS.map(r => `
+    <tr>
+      <td><strong>${r.q}</strong></td>
+      <td>${r.desc}</td>
+      <td style="text-align:center">${r.ok}/51</td>
+      <td style="text-align:center"><span class="badge ${r.pct<60?'b-red':'b-blue'}">${r.pct.toFixed(1).replace(".",",")}%</span></td>
+      <td>${r.err}</td>
+    </tr>`).join("");
+
+  // Deterministic 51 students: 4*(7) + 16*(6) + 4*(5) + 19*(4) + 5*(3) + 3*(2) = 28+96+20+76+15+6 = 241 correct out of 357 (67.5%)
+  // C (>=80%: 6 or 7/7) = 20; B (50-79%: 4 or 5/7) = 23; A (<50%: 2 or 3/7) = 8
+  const SCORES = [
+    7,5,3,6,4,2,6,4,6,5, 4,6,3,6,4,7,4,6,2,5,
+    4,6,4,6,3,4,6,4,7,4, 6,4,5,6,3,4,6,4,2,6,
+    4,6,4,6,3,4,6,7,4,6, 4
+  ];
+  const STUDENTS = SCORES.map((sc, i) => {
+    const id = "HS" + String(i + 1).padStart(2, "0");
+    const pct = (sc / 7 * 100);
+    let grp = "B", gtxt = "B – Luyện tập", bcls = "b-amber", note = "Làm phiếu nhóm B theo cặp";
+    if (pct < 50) { grp = "A"; gtxt = "A – Củng cố"; bcls = "b-red"; note = "GV hỗ trợ trực tiếp + HS nhóm C trợ giảng cuối giờ"; }
+    else if (pct >= 80) { grp = "C"; gtxt = "C – Vận dụng"; bcls = "b-green"; note = "Giải bài thực tiễn & trợ giảng nhóm A 5 phút cuối"; }
+    return { idx: i+1, id, sc, pct: pct.toFixed(1).replace(".",",") + "%", grp, gtxt, bcls, note };
+  });
+
+  let grpFilter = "ALL";
+  function renderGrpTabs() {
+    const items = [["ALL","Tất cả (51)"],["A","Nhóm A (8)"],["B","Nhóm B (23)"],["C","Nhóm C (20)"]];
+    document.getElementById("grpTabs").innerHTML = items.map(([k, lbl]) =>
+      `<button class="tab-btn ${k===grpFilter?'active':''}" onclick="setGrp('${k}')">${lbl}</button>`
+    ).join("");
+  }
+  function setGrp(g) { grpFilter = g; renderGrpTabs(); renderStudents(); }
+  function renderStudents() {
+    const list = grpFilter === "ALL" ? STUDENTS : STUDENTS.filter(s => s.grp === grpFilter);
+    document.getElementById("stuBody").innerHTML = list.map(s => `
+      <tr>
+        <td style="text-align:center">${s.idx}</td>
+        <td style="text-align:center"><strong>${s.id}</strong></td>
+        <td style="text-align:center">${s.sc}/7</td>
+        <td style="text-align:center">${s.pct}</td>
+        <td style="text-align:center"><span class="badge ${s.bcls}">${s.gtxt}</span></td>
+        <td>${s.note}</td>
+      </tr>`).join("");
+  }
+  renderGrpTabs();
+  renderStudents();
+  </script>
+</body>
+</html>

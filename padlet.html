@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bảng Padlet 4 lớp thực nghiệm – SKKN Toán 11</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">SKKN TOÁN 11 · THPT GIA ĐỊNH<small>Pha 2 · Bảng phản hồi số “Đã biết – Chưa chắc – Cần hỏi”</small></div>
+      <nav class="nav">
+        <a href="index.html">Tổng quan</a>
+        <a href="hoc-lieu.html">Gói học liệu</a>
+        <a href="padlet.html" class="active">Bảng Padlet</a>
+        <a href="kiem-tra-nhanh.html">Kiểm tra nhanh</a>
+        <a href="san-pham-hs.html">Sản phẩm HS</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <h2>Bảng phản hồi Padlet 3 cột của 4 lớp thực nghiệm (Bài 7. Cấp số nhân)</h2>
+      <p style="margin:0 0 12px;color:#475569;font-size:14px">Tất cả học sinh đăng bài bằng mã số ẩn danh trước 21:00 tối hôm trước tiết học. Giáo viên đếm số ý và xếp vào 4 nhóm lỗi K1–K4 để giải đáp đúng trọng tâm đầu giờ.</p>
+      <div class="tabs" id="classTabs"></div>
+    </div>
+
+    <div id="padSummary" class="grid-4" style="margin-bottom:14px"></div>
+    <div id="padBoard" class="grid-3"></div>
+    <div id="padErrorTable" class="card" style="margin-top:16px"></div>
+  </main>
+
+  <footer class="footer">Mục 2 Phụ lục 9 · Dữ liệu phản hồi ẩn danh của 4 lớp thực nghiệm (11TN7, 11TH1, 11TN5, 11TN1).</footer>
+
+  <script>
+  const PADLETS = {
+    "11TN7": {
+      label: "11TN7 · Cô Trần Thị Liên (36 HS)",
+      date: "18/10/2026",
+      counts: [58, 29, 26],
+      errors: [
+        ["K1. Nhầm công bội với công sai", "Dãy 2, 6, 18 ghi công bội là 4", 7],
+        ["K2. Sai số mũ công thức uₙ", "Viết uₙ = u₁ · qⁿ thay vì qⁿ⁻¹", 13],
+        ["K3. Dùng sai công thức tổng Sₙ", "Quên xét trường hợp q = 1 hoặc sai mũ", 9],
+        ["K4. Sai dấu khi công bội âm", "Với q = −2, u₁ = 1 viết u₄ = 8", 5],
+        ["Khác", "Chưa nhận ra cấp số nhân trong bài lãi kép", 3]
+      ],
+      known: [
+        ["HS03", "Em nhận ra cấp số nhân khi thương hai số hạng liên tiếp luôn bằng hằng số q."],
+        ["HS09", "Em tính được công bội của dãy 2, 6, 18, 54 là q = 3 và u₅ = 162."],
+        ["HS21", "Em nhớ công thức tổng khi q ≠ 1 là Sₙ = u₁(1 − qⁿ)/(1 − q)."],
+        ["HS34", "Khi q = 1 thì Sₙ = n·u₁."]
+      ],
+      unsure: [
+        ["HS11", "Em hay viết nhầm số hạng tổng quát thành uₙ = u₁ · qⁿ (lỗi K2)."],
+        ["HS15", "Khi q âm (ví dụ q = −2), em dễ nhầm dấu ở số hạng chẵn và lẻ (lỗi K4)."],
+        ["HS27", "Em còn nhầm giữa công bội q và công sai d (lỗi K1)."],
+        ["HS06", "Em hay quên xét trường hợp q = 1 trong công thức tổng (lỗi K3)."]
+      ],
+      ask: [
+        ["HS07", "Vì sao số hạng tổng quát lại có số mũ là n − 1 mà không phải n?"],
+        ["HS19", "Công bội âm làm dấu các số hạng đổi liên tục, như vậy có còn là cấp số nhân không?"],
+        ["HS30", "Làm sao nhận biết bài toán lãi suất kép là cấp số nhân?"],
+        ["HS14", "Biết u₂ và u₅ thì tìm u₁ và q thế nào để không sót nghiệm?"]
+      ]
+    },
+    "11TH1": {
+      label: "11TH1 · Thầy La Hồ Tuấn Duy (32 HS)",
+      date: "26/10/2026",
+      counts: [52, 26, 23],
+      errors: [
+        ["K1. Nhầm công bội với công sai", "Lấy số sau trừ số trước", 5],
+        ["K2. Sai số mũ công thức uₙ", "Dùng u₅ = u₁ · q⁵", 10],
+        ["K3. Dùng sai công thức tổng Sₙ", "Nhầm mẫu 1 − q và 1 − qⁿ", 7],
+        ["K4. Sai dấu khi công bội âm", "Nhầm dấu lũy thừa bậc lẻ của (−2)", 4],
+        ["Khác", "Lúng túng khi đề cho u₃ và u₅", 2]
+      ],
+      known: [
+        ["HS02", "Em biết cách chia hai số hạng liên tiếp uₙ₊₁ / uₙ để tìm công bội q."],
+        ["HS07", "Nhờ hỏi NotebookLM, em hiểu rõ vì sao số mũ là n − 1."],
+        ["HS18", "Em tự kiểm tra bài 5 câu đạt 4/5 điểm."],
+        ["HS24", "Em nhớ công thức uₖ² = uₖ₋₁ · uₖ₊₁ cho 3 số hạng liên tiếp."]
+      ],
+      unsure: [
+        ["HS04", "Em hay quên lũy thừa đúng là n − 1 khi tính u₅ hay u₆."],
+        ["HS12", "Em chưa chắc khi q là phân số âm thì tính tổng Sₙ có đổi dấu ở mẫu không."],
+        ["HS29", "Em hay nhầm công thức Sₙ với công thức cấp số cộng."]
+      ],
+      ask: [
+        ["HS07", "Vì sao công thức tổng có thể viết cả u₁(1 − qⁿ)/(1 − q) lẫn u₁(qⁿ − 1)/(q − 1)?"],
+        ["HS16", "Khi nào thì một cấp số nhân có thể tìm được hai giá trị công bội trái dấu?"],
+        ["HS22", "Bài toán bóng nảy lên sau mỗi lần chạm đất tính độ dài bằng cách nào?"]
+      ]
+    },
+    "11TN5": {
+      label: "11TN5 · Thầy Trần Trọng Trị (51 HS)",
+      date: "19/10/2026",
+      counts: [81, 40, 37],
+      errors: [
+        ["K1. Nhầm công bội với công sai", "Cộng dãy số như cấp số cộng", 8],
+        ["K2. Sai số mũ công thức uₙ", "Nhầm u₅ = u₁ · q⁵", 17],
+        ["K3. Dùng sai công thức tổng Sₙ", "Sai mũ trong S₅", 11],
+        ["K4. Sai dấu khi công bội âm", "Bỏ dấu ngoặc quanh (−2)³", 7],
+        ["Khác", "Đặt nhầm kì hạn trong bài lãi kép", 4]
+      ],
+      known: [
+        ["HS01", "Em phân biệt được dãy nào là cấp số cộng, dãy nào là cấp số nhân."],
+        ["HS04", "Em tính nhanh được công bội và số hạng thứ 6 của dãy."],
+        ["HS19", "Em nắm được công thức lãi kép P(1 + r)ⁿ là cấp số nhân với q = 1 + r."]
+      ],
+      unsure: [
+        ["HS03", "Em hay nhầm giữa n và n − 1 khi áp dụng công thức số hạng tổng quát."],
+        ["HS22", "Em chưa chắc bài toán tìm x để 3 số lập thành cấp số nhân."],
+        ["HS41", "Em dễ bấm máy tính sai khi không đóng ngoặc số âm."]
+      ],
+      ask: [
+        ["HS08", "Gửi tiền 3 năm có phải số mũ là 3 hay 2 không ạ?"],
+        ["HS31", "Nếu u₁ = 0 hoặc q = 0 thì dãy đó có gọi là cấp số nhân không?"],
+        ["HS45", "Có mẹo nào kiểm tra nhanh kết quả S₅ bằng máy tính cầm tay không?"]
+      ]
+    },
+    "11TN1": {
+      label: "11TN1 · Thầy Trần Ngọc Phú Sang (46 HS)",
+      date: "20/10/2026",
+      counts: [69, 34, 31],
+      errors: [
+        ["K1. Nhầm công bội với công sai", "Lấy hiệu thay thương", 6],
+        ["K2. Sai số mũ công thức uₙ", "Sai chỉ số n − 1", 14],
+        ["K3. Dùng sai công thức tổng Sₙ", "Nhầm công thức Sₙ", 8],
+        ["K4. Sai dấu khi công bội âm", "Sai dấu khi q < 0", 6],
+        ["Khác", "Tính tổng độ dài bóng nảy", 3]
+      ],
+      known: [
+        ["HS05", "Em nắm định nghĩa và tính chất ba số hạng liên tiếp uₖ² = uₖ₋₁·uₖ₊₁."],
+        ["HS12", "Em tính được tổng 5 số hạng đầu khi q = 2."],
+        ["HS28", "Em làm xong bài tự kiểm tra đạt 5/5."]
+      ],
+      unsure: [
+        ["HS10", "Em hay quên căn bậc hai cho dấu ± khi tìm q từ u₃ và u₅."],
+        ["HS17", "Em còn nhầm dấu khi tính u₄ với q = −2."]
+      ],
+      ask: [
+        ["HS09", "Vì sao bài toán tăng lương 8%/năm thì công bội là 1,08 chứ không phải 0,08?"],
+        ["HS23", "Ở bài bóng nảy, vì sao các đoạn đường sau lại nhân thêm 2?"]
+      ]
+    }
+  };
+
+  let curClass = "11TN7";
+  function renderClassTabs() {
+    document.getElementById("classTabs").innerHTML = Object.entries(PADLETS).map(([k, v]) =>
+      `<button class="tab-btn ${k===curClass?'active':''}" onclick="setClass('${k}')">${v.label}</button>`
+    ).join("");
+  }
+  function setClass(k) { curClass = k; renderClassTabs(); renderPadlet(); }
+  function renderPadlet() {
+    const P = PADLETS[curClass];
+    const tot = P.counts[0] + P.counts[1] + P.counts[2];
+    document.getElementById("padSummary").innerHTML = `
+      <div class="kpi"><div class="lbl">Ngày tổng hợp</div><div class="val" style="font-size:19px">${P.date}</div><div class="sub">Trước tiết học 1 ngày</div></div>
+      <div class="kpi"><div class="lbl">Cột Em đã biết</div><div class="val" style="color:#059669">${P.counts[0]}</div><div class="sub">bài đăng ẩn danh</div></div>
+      <div class="kpi"><div class="lbl">Cột Em chưa chắc</div><div class="val" style="color:#d97706">${P.counts[1]}</div><div class="sub">bài đăng ẩn danh</div></div>
+      <div class="kpi"><div class="lbl">Cột Em cần hỏi</div><div class="val" style="color:#2563eb">${P.counts[2]}</div><div class="sub">Tổng cả bảng: ${tot} ý</div></div>
+    `;
+    const mkCol = (title, color, items, total) => `
+      <div class="pad-col">
+        <div class="pad-hdr" style="background:${color}"><span>${title}</span><span>${total} ý</span></div>
+        <div class="pad-list">
+          ${items.map(([hs, txt]) => `
+            <div class="pad-note">
+              <div class="meta" style="color:${color}">${hs} · ${P.date.slice(0,5)}</div>
+              <div>${txt}</div>
+            </div>
+          `).join("")}
+          <div style="text-align:center;font-size:12.5px;color:#64748b;padding:4px">+ ${total - items.length} bài đăng khác trên cột</div>
+        </div>
+      </div>`;
+    document.getElementById("padBoard").innerHTML =
+      mkCol("EM ĐÃ BIẾT", "#059669", P.known, P.counts[0]) +
+      mkCol("EM CHƯA CHẮC", "#d97706", P.unsure, P.counts[1]) +
+      mkCol("EM CẦN HỎI", "#2563eb", P.ask, P.counts[2]);
+
+    document.getElementById("padErrorTable").innerHTML = `
+      <h3 style="margin-top:0">Bảng tổng hợp phân nhóm lỗi đầu giờ (${curClass} – Bài 7)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Nhóm lỗi dự kiến</th><th>Ví dụ biểu hiện trên Padlet</th><th style="text-align:center">Số HS nêu</th></tr></thead>
+          <tbody>
+            ${P.errors.map(r => `<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td style="text-align:center"><strong>${r[2]}</strong></td></tr>`).join("")}
+          </tbody>
+        </table>
+      </div>`;
+  }
+  renderClassTabs();
+  renderPadlet();
+  </script>
+</body>
+</html>

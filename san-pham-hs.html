@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sản phẩm học tập số & Phiếu soát lỗi AI – SKKN Toán 11</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">SKKN TOÁN 11 · THPT GIA ĐỊNH<small>Pha 4 · Sản phẩm học tập số sau giờ có bước kiểm chứng AI</small></div>
+      <nav class="nav">
+        <a href="index.html">Tổng quan</a>
+        <a href="hoc-lieu.html">Gói học liệu</a>
+        <a href="padlet.html">Bảng Padlet</a>
+        <a href="kiem-tra-nhanh.html">Kiểm tra nhanh</a>
+        <a href="san-pham-hs.html" class="active">Sản phẩm HS</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <h2>Thư mục sản phẩm học sinh – Bài 12. Đường thẳng và mặt phẳng song song</h2>
+      <p style="margin:0 0 12px;color:#475569;font-size:14px">Học sinh tự lập dàn ý, sử dụng AI hỗ trợ trình bày bố cục, sau đó thực hiện bước bắt buộc là soát lỗi Toán học và quy ước hình vẽ không gian trước khi nộp kèm Phiếu soát lỗi AI.</p>
+      <div class="tabs">
+        <button class="tab-btn active" id="btnAfter" onclick="showVer('after')">Sản phẩm sau khi soát lỗi AI (Nhóm 3 · 11TN1)</button>
+        <button class="tab-btn" id="btnBefore" onclick="showVer('before')">Sơ đồ mẫu có lỗi AI (huấn luyện soát lỗi)</button>
+      </div>
+      <div id="verCaption" style="font-size:13.5px;color:#1e3a8a;font-weight:600;margin-bottom:10px"></div>
+      <img id="verImg" src="assets/hinh8_san_pham_hs.png" alt="Sản phẩm học sinh" class="resp">
+    </div>
+
+    <div class="card">
+      <h2>Phiếu soát lỗi AI kèm theo (Nhóm 3 · Lớp 11TN1 · Tổng điểm 16/20)</h2>
+      <img src="assets/hinh9_phieu_soat_loi.png" alt="Phiếu soát lỗi AI" class="resp">
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Bảng tiêu chí chấm sản phẩm (Phụ lục 2 · tối đa 20 điểm)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tiêu chí</th><th style="text-align:center">Điểm tối đa</th><th>Điểm Nhóm 3</th></tr></thead>
+            <tbody>
+              <tr><td>Chính xác Toán học (hệ số 2)</td><td style="text-align:center">8</td><td>6/8</td></tr>
+              <tr><td>Chọn lọc và cấu trúc</td><td style="text-align:center">4</td><td>3/4</td></tr>
+              <tr><td>Kiểm chứng AI</td><td style="text-align:center">4</td><td>4/4</td></tr>
+              <tr><td>Trình bày và ghi nguồn</td><td style="text-align:center">4</td><td>3/4</td></tr>
+              <tr><td><strong>Tổng cộng</strong></td><td style="text-align:center"><strong>20</strong></td><td><strong>16/20</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Thống kê sản phẩm nộp theo lớp – Bài 12</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Lớp TNg</th><th style="text-align:center">Sản phẩm nộp</th><th style="text-align:center">Điểm TB (/20)</th></tr></thead>
+            <tbody>
+              <tr><td>11TH1 (32 HS)</td><td style="text-align:center">27</td><td style="text-align:center">15,1</td></tr>
+              <tr><td>11TN7 (36 HS)</td><td style="text-align:center">32</td><td style="text-align:center">15,1</td></tr>
+              <tr><td>11TN5 (51 HS)</td><td style="text-align:center">44</td><td style="text-align:center">14,7</td></tr>
+              <tr><td>11TN1 (46 HS)</td><td style="text-align:center">40</td><td style="text-align:center">15,8</td></tr>
+              <tr><td><strong>Tổng cộng (165 HS)</strong></td><td style="text-align:center"><strong>143 (86,7%)</strong></td><td style="text-align:center"><strong>15,2</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">Mục 4 Phụ lục 9 · Thư mục sản phẩm học tập số và minh chứng soát lỗi AI.</footer>
+
+  <script>
+  function showVer(mode) {
+    const img = document.getElementById("verImg");
+    const cap = document.getElementById("verCaption");
+    document.getElementById("btnAfter").classList.toggle("active", mode === "after");
+    document.getElementById("btnBefore").classList.toggle("active", mode === "before");
+    if (mode === "after") {
+      img.src = "assets/hinh8_san_pham_hs.png";
+      cap.textContent = "Đã bổ sung điều kiện d ⊄ (P), sửa nhận định ở ô 4 và vẽ lại hình không gian đúng quy ước nét liền – nét đứt.";
+    } else {
+      img.src = "assets/hinh7_so_do_mau_loi.png";
+      cap.textContent = "Sơ đồ mẫu dùng để huấn luyện soát lỗi: chứa lỗi thiếu điều kiện ở ô 2 và ngộ nhận ở ô 4.";
+    }
+  }
+  showVer("after");
+  </script>
+</body>
+</html>
